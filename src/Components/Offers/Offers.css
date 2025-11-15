@@ -1,0 +1,127 @@
+/* Offers.css
+   Responsive promotional section for Offers.jsx
+*/
+
+:root {
+    margin: 0;
+    padding: 0;
+  --bg: #f0f5ff;
+  --accent: #0b74ff;
+  --text: #111827;
+  --muted: #6b7280;
+  --radius: 12px;
+  --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  --max-width: 1200px;
+}
+
+/* --- Section Container --- */
+.offers {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg,#fde1ff 0%,#e1ffea22 60%);
+  border-radius: var(--radius);
+  padding: 50px 20px;
+  gap: 32px;
+  margin: 60px auto;
+  width: 100%;
+  max-width: var(--max-width);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* --- Responsive two-column layout for larger screens --- */
+@media (min-width: 768px) {
+  .offers {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 60px 80px;
+  }
+}
+
+/* --- LEFT SIDE (text + button) --- */
+.offers-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: left;
+}
+
+.offers-left h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.offers-left p {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 6px 0 16px;
+}
+
+.offers-left button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 180ms ease, transform 150ms ease, box-shadow 180ms ease;
+}
+
+.offers-left button:hover {
+  background: #005ce6;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(11, 116, 255, 0.2);
+}
+
+/* --- RIGHT SIDE (image) --- */
+.offers-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.offers-right img {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  object-fit: contain;
+  transition: transform 400ms ease;
+}
+
+.offers-right img:hover {
+  transform: scale(1.05);
+}
+
+/* --- Small Screens --- */
+@media (max-width: 767px) {
+  .offers {
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .offers-left {
+    align-items: center;
+  }
+
+  .offers-left h1 {
+    font-size: 1.6rem;
+  }
+
+  .offers-left p {
+    font-size: 0.95rem;
+  }
+
+  .offers-right img {
+    max-width: 300px;
+    margin-top: 20px;
+  }
+}

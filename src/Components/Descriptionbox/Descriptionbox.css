@@ -1,0 +1,63 @@
+/* Descriptionbox.css */
+
+.descriptionbox {
+  width: 100%;
+  max-width: 900px;
+  margin: 40px auto;
+  font-family: Arial, sans-serif;
+  background-color: #fff;
+  padding: 20px 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* NAVIGATOR */
+.decriptionbox-navigator {
+  display: flex;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 20px;
+}
+
+.descriptionbox-nav {
+  padding: 10px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s all;
+  color: #333;
+}
+
+.descriptionbox-nav:hover {
+  color: #e60023;
+}
+
+.descriptionbox-nav.fade {
+  color: #888;
+  font-weight: normal;
+}
+
+/* CONTENT */
+.descriptionbox-content {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #555;
+}
+
+.descriptionbox-content p {
+  margin-bottom: 15px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .descriptionbox {
+    padding: 15px 20px;
+  }
+
+  .descriptionbox-nav {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  .descriptionbox-content {
+    font-size: 14px;
+  }
+}

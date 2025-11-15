@@ -1,38 +1,215 @@
-.App {
-  text-align: center;
+/* Navbar.css
+   Mobile-first responsive navbar for the provided JSX
+*/
+/* Prevent horizontal scroll globally */
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Make sure all elements respect boundaries */
+* {
+  box-sizing: border-box;
+  max-width: 100%;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+
+:root {
+  --bg: #ffffff;
+  --accent: #0b74ff;
+  --muted: #6b7280;
+  --text: #111827;
+  --radius: 10px;
+  --gap: 16px;
+  --max-width: 1200px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* reset small things inside the component */
+.navbar,
+.navbar * {
+  box-sizing: border-box;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* navbar container */
+.navbar {
   display: flex;
+  justify-content: space-around;
+  width: 100%;
+  background: var(--bg);
+  padding: 12px 16px;
+  box-shadow: 0 1px 6px rgba(15, 23, 42, 0.06);
+  position: relative;
+  z-index: 20;
   flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+}
+
+/* ---- BRAND (logo + title) ---- */
+.nav-logo {
+  display: flex;
   align-items: center;
+  gap: 10px;
+}
+
+.nav-logo img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 6px;
+  display: block;
+}
+
+.nav-logo p {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--text);
+  font-size: 1.05rem;
+}
+
+/* ---- MENU ---- */
+.nav-menu {
+  display: flex;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-wrap: wrap;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.nav-menu li {
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background 160ms ease, color 160ms ease, transform 120ms ease;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.nav-menu li a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* hover/focus states */
+.nav-menu li:hover,
+.nav-menu li:focus {
+  background: rgba(11, 116, 255, 0.08);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* ACTIVE link (matches current page) */
+.nav-menu li.active {
+  color: var(--accent);
+  background: rgba(11, 116, 255, 0.1);
+}
+
+/* ---- LOGIN & CART ---- */
+.nav-login-cart {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.nav-login-cart button {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  background: transparent;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.nav-login-cart button:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(11, 116, 255, 0.12);
+}
+
+.nav-login-cart img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  transition: transform 120ms ease, background 120ms ease;
+}
+
+.nav-login-cart img:hover {
+  transform: translateY(-3px);
+  background: rgba(15, 23, 42, 0.04);
+}
+
+/* ---- small screen layout ---- */
+@media (max-width: 767px) {
+  .navbar {
+    padding: 12px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .nav-menu {
+    justify-content: center;
+    gap: 10px;
+    padding: 6px;
+  }
+
+  .nav-menu li {
+    padding: 8px 10px;
+    font-size: 0.95rem;
+  }
+}
+
+/* ---- larger screens ---- */
+@media (min-width: 768px) {
+  .navbar {
+    flex-direction: row;
+    align-items: center;
+    padding: 14px 24px;
+  }
+
+  .nav-logo {
+    flex: 0 0 auto;
+  }
+  .nav-menu {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .nav-login-cart {
+    flex: 0 0 auto;
+  }
+
+  .nav-menu li {
+    font-size: 0.98rem;
+    padding: 10px 14px;
+  }
+}
+
+/* ---- very wide screens ---- */
+@media (min-width: 1200px) {
+  .nav-logo img {
+    width: 48px;
+    height: 48px;
+  }
+  .nav-logo p {
+    font-size: 1.15rem;
+  }
+  .nav-menu li {
+    padding: 12px 16px;
+    font-size: 1rem;
+  }
+  .nav-login-cart img {
+    width: 36px;
+    height: 36px;
   }
 }

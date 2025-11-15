@@ -1,0 +1,120 @@
+:root {
+  --text: #111827;
+  --muted: #6b7280;
+  --accent: #0b74ff;
+  --bg: #ffffff;
+}
+
+/* --- BANNER --- */
+.shop-category img {
+  display: block;
+  margin: 30px auto;
+  width: 82%;
+  max-width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* --- INDEX + SORT BAR --- */
+.shopcategorty-indexSort {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px auto;
+  width: 82%;
+  flex-wrap: wrap;
+  color: var(--text);
+}
+
+.shopcategorty-indexSort p {
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.shopcategorty-indexSort span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* --- SORT DROPDOWN --- */
+.shopcategory-sort {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  font-weight: 500;
+  background: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.shopcategory-sort:hover {
+  background: rgba(11, 116, 255, 0.06);
+}
+
+.shopcategory-sort img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+/* --- PRODUCTS GRID --- */
+.shopcategory-products {
+  width: 82%;
+  margin: 30px auto 60px auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  justify-items: center;
+}
+.shopcategory-loadmore {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 150px auto 0; /* no extra top border/line */
+}
+
+.shopcategory-loadmore button {
+    width: 210px;
+    height: 59px;
+    border: none;       /* removes any border */
+    border-radius: 75px;
+    background: #ededed;
+    color: #787878;
+    font-size: 18px;
+    font-weight: 700;   /* bold text */
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.shopcategory-loadmore button:hover {
+    background: #dcdcdc;
+    color: #555555;
+    transform: translateY(-3px);
+}
+
+
+
+/* --- RESPONSIVE --- */
+@media (max-width: 767px) {
+  .shopcategorty-indexSort {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+    width: 90%;
+  }
+
+  .shopcategory-products {
+    width: 90%;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+  }
+
+  .shop-category img {
+    width: 90%;
+    margin: 20px auto;
+  }
+}

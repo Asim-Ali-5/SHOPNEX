@@ -1,0 +1,114 @@
+/* Container setup */
+.loginsignup {
+  width: 100%;
+  height: 90vh;
+  background-color: #f7f7f7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Inner card */
+.loginsignup-container {
+  background-color: #fff;
+  width: 380px;
+  padding: 40px 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+/* Title */
+.loginsignup-container h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 25px;
+}
+
+/* Input fields container */
+.loginsignup-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+/* Input styles */
+.loginsignup-fields input {
+  height: 45px;
+  padding: 0 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: border-color 0.3s ease;
+}
+
+.loginsignup-fields input:focus {
+  border-color: #ff6b6b;
+  outline: none;
+}
+
+/* Continue button */
+.loginsignup-container button {
+  width: 100%;
+  height: 45px;
+  background-color: #ff6b6b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.3s ease;
+}
+
+.loginsignup-container button:hover {
+  background-color: #ff4b4b;
+}
+
+/* Already have account text */
+.loginsignup-login {
+  margin-top: 18px;
+  font-size: 14px;
+  color: #444;
+}
+
+.loginsignup-login span {
+  color: #ff6b6b;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.loginsignup-login span:hover {
+  color: #ff4b4b;
+}
+
+/* Checkbox area */
+.loginsignup-agree {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 18px;
+  text-align: left;
+  gap: 10px;
+}
+
+.loginsignup-agree input {
+  margin-top: 3px;
+}
+
+.loginsignup-agree p {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.4;
+}
+
+/* Responsive for mobile */
+@media (max-width: 480px) {
+  .loginsignup-container {
+    width: 90%;
+    padding: 25px 20px;
+  }
+}

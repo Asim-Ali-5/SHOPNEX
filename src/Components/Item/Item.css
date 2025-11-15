@@ -1,0 +1,98 @@
+/* Item.css
+   Product item card styling (used in Item.jsx)
+*/
+
+:root {
+  --bg: #ffffff;
+  --accent: #0b74ff;
+  --muted: #6b7280;
+  --text: #111827;
+  --radius: 10px;
+  --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+}
+
+/* --- Item Container --- */
+.item {
+  background: var(--bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+  cursor: pointer;
+  padding: 16px;
+}
+
+.item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(11, 116, 255, 0.15);
+}
+
+/* --- Product Image --- */
+.item img {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  transition: transform 250ms ease;
+}
+
+.item:hover img {
+  transform: scale(1.05);
+}
+
+/* --- Product Name --- */
+.item p {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 8px 0 12px 0;
+  line-height: 1.4;
+  min-height: 40px; /* keeps layout consistent if names differ in length */
+}
+
+/* --- Price Section --- */
+.item-prices {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* New price */
+.item-price-new {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Old price (crossed out) */
+.item-price-old {
+  font-size: 0.95rem;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+/* --- Responsiveness --- */
+@media (max-width: 767px) {
+  .item {
+    padding: 12px;
+  }
+
+  .item p {
+    font-size: 0.95rem;
+  }
+
+  .item-price-new {
+    font-size: 1rem;
+  }
+
+  .item-price-old {
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,87 @@
+/* NewCollections.css
+   Mobile-first, responsive layout for "New Collections" section
+*/
+
+.new-collections {
+  width: 100%;
+  padding: 60px 8%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow-x: hidden; /* prevent horizontal scroll */
+  background-color: #fff;
+  box-sizing: border-box;
+}
+
+.new-collections h1 {
+  color: #111827;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.new-collections hr {
+  width: 80px;
+  height: 4px;
+  border: none;
+  background: linear-gradient(90deg, #0b74ff, #67a8ff);
+  border-radius: 2px;
+  margin-bottom: 36px;
+}
+
+/* ---- grid for collection items ---- */
+.collections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 24px;
+  width: 100%;
+  justify-items: center;
+  align-items: stretch;
+}
+
+/* ---- Individual item adjustments ---- */
+.collections .item {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05);
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.collections .item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ---- Responsive tweaks ---- */
+@media (max-width: 768px) {
+  .new-collections {
+    padding: 40px 6%;
+  }
+
+  .new-collections h1 {
+    font-size: 1.5rem;
+  }
+
+  .collections {
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .new-collections {
+    padding: 80px 10%;
+  }
+
+  .new-collections h1 {
+    font-size: 2rem;
+  }
+
+  .collections {
+    gap: 30px;
+  }
+}

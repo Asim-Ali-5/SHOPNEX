@@ -1,0 +1,89 @@
+/* Popular.css
+   Responsive product showcase section (for Popular.jsx)
+*/
+
+:root {
+  --bg: #f9fafb;
+  --accent: #0b74ff;
+  --text: #111827;
+  --muted: #6b7280;
+  --radius: 10px;
+  --max-width: 1200px;
+}
+
+/* --- Section Container --- */
+.popular {
+  width: 100%;
+  background: var(--bg);
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Limit content width */
+.popular > * {
+  max-width: var(--max-width);
+  width: 100%;
+}
+
+/* --- Section Title --- */
+.popular h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.6px;
+  margin-bottom: 12px;
+}
+
+/* Decorative divider under title */
+.popular hr {
+  width: 80px;
+  height: 4px;
+  background: var(--accent);
+  border: none;
+  border-radius: 2px;
+  margin: 0 auto 36px auto;
+}
+
+/* --- Items Grid --- */
+.popular-item {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  justify-items: center;
+  align-items: stretch;
+}
+
+/* --- Adjust layout for smaller screens --- */
+@media (max-width: 767px) {
+  .popular {
+    padding: 40px 16px;
+  }
+
+  .popular h1 {
+    font-size: 1.4rem;
+  }
+
+  .popular hr {
+    width: 60px;
+    height: 3px;
+    margin-bottom: 24px;
+  }
+
+  .popular-item {
+    gap: 16px;
+  }
+}
+
+/* --- Larger screens --- */
+@media (min-width: 1024px) {
+  .popular h1 {
+    font-size: 2rem;
+  }
+
+  .popular-item {
+    gap: 32px;
+  }
+}
